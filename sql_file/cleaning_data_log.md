@@ -13,9 +13,9 @@
 - Lí do: Phục vụ cho việc tính toán khoảng thời gian.
 
 4.
-- Thao tác: Kiểm tra và fix lỗi lệch `resolution_time_days` do `date_received`/`date_resolved` bị đảo ngược ngày-tháng (swap mm/dd) độc lập ở từng cột hoặc cả hai cột.
-- Lí do: `resolution_time_days` phải luôn bằng `(date_resolved - date_received)`. Phát hiện nhiều dòng lệch do lỗi swap ngày/tháng ở các giá trị ngày ≤12 (ambiguous khi parse).
-- Kết quả: Xác định 4 nhóm lỗi (OK/swap received/swap resolved/swap cả hai), fix theo đúng combo khớp với `resolution_time_days` gốc. Sau fix, số dòng lệch giảm về 0 (hoặc còn X dòng KHONG_KHOP không thể tự động fix, đã cô lập riêng).
+- Thao tác: Kiểm tra và fix lỗi lệch `resolution_time_days` do `date_received`/`date_resolved` bị đảo ngược ngày-tháng (swap mm/dd) độc lập ở từng cột hoặc cả hai cột + 3 TH resolution_time_days âm
+- Lí do: `resolution_time_days` phải luôn bằng `(date_resolved - date_received)`. Phát hiện nhiều dòng lệch do lỗi swap ngày/tháng ở các giá trị ngày ≤12 (ambiguous khi parse) + và `date_received` < `date_resolved`
+- Kết quả: Xác định 4 nhóm lỗi (OK/swap received/swap resolved/swap cả hai), fix theo đúng combo khớp với `resolution_time_days` gốc. Sau fix, số dòng lệch giảm về 0 (hoặc còn X dòng KHONG_KHOP không thể tự động fix, đã cô lập riêng) + 0 TH resolution_time_days âm
 
 5.
 - Thao tác: Sử dụng `SELECT`+`WHERE year != EXTRACT(year FROM date_received)` để tìm các trường hợp lỗi

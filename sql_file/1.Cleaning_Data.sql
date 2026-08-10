@@ -34,6 +34,20 @@ SELECT date_received,date_resolved, resolution_time_days,
 FROM consumer_complaints
 WHERE (date_resolved - date_received) != resolution_time_days;
 
+--Xử lý 3 TH resolution_time_days âm (date_received > date_resolved, không hợp lý)
+BEGIN;
+
+SELECT id, date_received, date_resolved, resolution_time_days
+FROM consumer_complaints
+WHERE resolution_time_days < 0;
+
+DELETE FROM consumer_complaints
+WHERE resolution_time_days < 0;
+
+SELECT COUNT(*) FROM consumer_complaints WHERE resolution_time_days < 0;
+
+COMMIT;
+
 --GIẢI QUYẾT 1650 TH resolution_time_days bị SAI 
 BEGIN;
 

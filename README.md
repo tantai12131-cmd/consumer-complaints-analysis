@@ -67,6 +67,7 @@ Quy trình phân tích được chia thành 4 giai đoạn chính:
 - Xóa cột trùng lặp, chuẩn hóa tên cột
 - Chuyển đổi kiểu dữ liệu ngày tháng từ VARCHAR sang DATE
 - Phát hiện và fix lỗi swap ngày/tháng: dùng CTE phân loại 4 trường hợp (khớp gốc / swap received / swap resolved / swap cả hai) đối chiếu ngược với `resolution_time_days` để xác định giá trị đúng, dùng `MAKE_DATE` để sửa theo đúng combo khớp
+- Có 3 TH date_received > date_resolved, nên xóa để đảm bảo tính chính xác
 - Xử lý NULL/#N/A ở cặp `state`/`state_name`: chuẩn hóa 110 dòng thiếu cả 2 giá trị thành `'UNKNOWN'`, điền 47 dòng thiếu `state_name` qua JOIN với danh sách mã bang chuẩn
 - Kiểm tra và xác nhận không có duplicate hệ thống (dựa trên `id` unique 100%)
 
@@ -104,11 +105,11 @@ Dashboard gồm 3 trang, mỗi trang trả lời 1 câu hỏi phân tích riêng
 <!-- Dán ảnh chụp Trang 3 Breakdown vào đây -->
 ![Breakdown](picture/breakdown.png)
 
----
+--- 
 
 ## 6. Insights
 
-- **Insight 1 — Tốc độ xử lý không quyết định sự hài lòng của khách hàng:** Gần như 100% khiếu nại được xử lý trong 0-3 ngày, và 98% được xử lý đúng hạn. Tuy nhiên, tỷ lệ dispute giữ nguyên ổn định quanh 22% bất kể nhóm timely hay không (22.5% ở nhóm đúng hạn vs 18.2% ở nhóm trễ hạn, trên tổng 3,138/14,000 dòng dispute) — cho thấy tốc độ xử lý và tính đúng hạn không phải là yếu tố chính ảnh hưởng đến việc khách hàng có dispute hay không.
+- **Insight 1 — Tốc độ xử lý không quyết định sự hài lòng của khách hàng:** Gần như 100% khiếu nại được xử lý trong 0-3 ngày, và 98% được xử lý đúng hạn. Tuy nhiên, tỷ lệ dispute giữ nguyên ổn định quanh 22% bất kể nhóm timely hay không (22.5% ở nhóm đúng hạn vs 18.2% ở nhóm trễ hạn, trên tổng 3,138/13,997 dòng dispute) — cho thấy tốc độ xử lý và tính đúng hạn không phải là yếu tố chính ảnh hưởng đến việc khách hàng có dispute hay không.
 
 - **Insight 2 — Xu hướng complaint tăng dần 2013-2015 rồi giảm nhẹ 2016:** Số lượng khiếu nại tăng liên tục từ 2013 đến đỉnh vào 2015, sau đó giảm nhẹ trong 2016.
 
@@ -127,7 +128,7 @@ Dashboard gồm 3 trang, mỗi trang trả lời 1 câu hỏi phân tích riêng
 **Conclusion:**
 Phân tích cho thấy các công ty trong dataset đã đạt hiệu suất vận hành cao ở khía cạnh tốc độ (resolution time) và tuân thủ hạn xử lý (timely response) — cả 2 chỉ số đều gần chạm mức trần lý tưởng. Tuy nhiên, tỷ lệ khách hàng dispute vẫn duy trì ở mức đáng kể (~22%) và không cải thiện tương ứng với tốc độ xử lý nhanh. Điều này gợi ý rằng nguyên nhân gốc rễ của sự bất mãn khách hàng nằm ở **chất lượng của cách giải quyết** (VD: có giải quyết đúng vấn đề khách nêu, có đền bù/hoàn tiền thỏa đáng...) chứ không phải ở tốc độ phản hồi — một khía cạnh mà dataset hiện tại không đo lường trực tiếp được.
 
-**Lưu ý về giới hạn dữ liệu:** Nhóm "trễ hạn" (timely_response = No) chỉ chiếm 225/14,000 dòng (1.6%), cỡ mẫu nhỏ khiến so sánh giữa 2 nhóm có độ tin cậy thống kê hạn chế — kết luận về sự khác biệt giữa nhóm đúng hạn/trễ hạn cần được diễn giải thận trọng.
+**Lưu ý về giới hạn dữ liệu:** Nhóm "trễ hạn" (timely_response = No) chỉ chiếm cỡ mẫu nhỏ khiến so sánh giữa 2 nhóm có độ tin cậy thống kê hạn chế — kết luận về sự khác biệt giữa nhóm đúng hạn/trễ hạn cần được diễn giải thận trọng.
 
 **Recommendation:**
 

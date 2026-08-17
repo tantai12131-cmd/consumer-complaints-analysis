@@ -91,18 +91,12 @@ Dashboard gồm 3 trang, mỗi trang trả lời 1 câu hỏi phân tích riêng
 > **Lưu ý:** Do giới hạn tài khoản (không thể Publish lên Power BI Service ở chế độ chia sẻ công khai), dashboard được đính kèm dưới dạng ảnh chụp màn hình cho từng trang bên dưới. Link xem trực tiếp (tương tác được, có thể tải): [Dashboard trên Power BI](datatset_consumer_complaints.pbix)
 
 **Trang 1 — Overview**
-
-<!-- Dán ảnh chụp Trang 1 Overview vào đây -->
-![Overview](./picture\overview.png)
+![Overview](picture/overview.png)
 
 **Trang 2 — Performance**
-
-<!-- Dán ảnh chụp Trang 2 Performance vào đây -->
 ![Performance](picture/performance.png)
 
 **Trang 3 — Breakdown**
-
-<!-- Dán ảnh chụp Trang 3 Breakdown vào đây -->
 ![Breakdown](picture/breakdown.png)
 
 --- 

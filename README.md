@@ -143,7 +143,6 @@ Phân tích cho thấy các công ty trong dataset đã đạt hiệu suất v�
 ---
 
 ## 8. Project Structure
-
 ```
 consumer-complaints-analysis/
 ├── .vscode/

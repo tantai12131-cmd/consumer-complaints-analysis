@@ -93,7 +93,6 @@ Dashboard gồm 3 trang, mỗi trang trả lời 1 câu hỏi phân tích riêng
 **Trang 1 — Overview**
 
 <!-- Dán ảnh chụp Trang 1 Overview vào đây -->
-![Overview](picture/overview.png)
 
 **Trang 2 — Performance**
 

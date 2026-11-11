@@ -23,7 +23,11 @@ Dự án xử lý bộ dữ liệu ~14,000 khiếu nại của người tiêu d�
 Trong ngành dịch vụ tài chính (ngân hàng, cho vay, thẻ tín dụng, tín dụng tiêu dùng...), khiếu nại của khách hàng là chỉ báo trực tiếp cho chất lượng dịch vụ và mức độ tuân thủ quy định. Các công ty thường đo lường hiệu quả xử lý khiếu nại qua 2 chỉ số phổ biến: **tốc độ xử lý** (resolution time) và **tỷ lệ đúng hạn** (timely response rate) — với giả định ngầm rằng xử lý nhanh và đúng hạn sẽ giúp giảm bất mãn của khách hàng.
 
 **Core Problem:**
-Giả định trên có thực sự đúng không? Dự án này đặt câu hỏi: *liệu tốc độ và tính đúng hạn trong xử lý khiếu nại có thực sự tương quan với việc giảm tỷ lệ khách hàng dispute (không đồng ý với cách giải quyết) hay không?* Đây là câu hỏi cốt lõi mà toàn bộ phân tích hướng tới trả lời.
+Dự án này được xây dựng để trả lời 3 câu hỏi kinh doanh cốt lõi:
+
+1. Tốc độ và tính đúng hạn trong xử lý khiếu nại có thực sự giúp giảm tỷ lệ khách hàng dispute (không đồng ý với cách giải quyết) hay không ?
+2. Đâu là các nhóm sản phẩm và công ty có tỷ lệ khiếu nại/tranh chấp cao nhất cần rà soát quy trình?
+3. Nguyên nhân gốc rễ của sự bất mãn đến từ thời gian xử lý hay từ chất lượng giải quyết vấn đề?
 
 ---
 

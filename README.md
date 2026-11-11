@@ -76,6 +76,8 @@ Xây dựng mô hình Fact – Dimension gồm:
 - **Fact table**: `consumer_complaints` (qua view `consumer_complaints_ordered`)
 - **7 Dimension tables**: `dim_date`, `dim_company`, `dim_product`, `dim_issue`, `dim_state`, `dim_channel`, `dim_response_flag`
 
+![Star Schema Data Model](picture/star_schema.png)
+
 Điểm kỹ thuật đáng chú ý: `dim_date` phải được tạo lại bằng `GENERATE_SERIES` để đảm bảo dải ngày liên tục (không có gap) — yêu cầu bắt buộc để Power BI cho phép đánh dấu "Date table" và sử dụng các hàm Time Intelligence. `date_received` và `date_resolved` cùng tham chiếu tới `dim_date`, xử lý bằng kỹ thuật **role-playing dimension** (1 quan hệ active, 1 quan hệ inactive dùng `USERELATIONSHIP`) để phân tích được cả góc độ "nhận" và "xử lý xong".
 
 ### 5.3. Power BI — Data Modeling
@@ -126,11 +128,11 @@ Phân tích cho thấy các công ty trong dataset đã đạt hiệu suất v�
 
 **Recommendation:**
 
-*Short-term:*
+*Ngắn hạn:*
 - Bổ sung thu thập dữ liệu định tính (VD: lý do dispute cụ thể, mức độ hài lòng qua khảo sát sau xử lý) để xác định chính xác nguyên nhân gây dispute, thay vì chỉ dựa vào tốc độ/thời hạn
 - Ưu tiên rà soát quy trình xử lý tại nhóm công ty có Avg Resolution Time cao nhất (Top 5 xác định ở trang Performance) — dù chưa chắc liên quan trực tiếp đến dispute, đây vẫn là điểm nghẽn vận hành cần cải thiện
 
-*Long-term:*
+*Dài hạn:*
 - Xây dựng thêm chỉ số đo lường "chất lượng giải quyết" (resolution quality) độc lập với tốc độ, làm cơ sở đánh giá toàn diện hơn
 - Theo dõi dispute rate theo thời gian ở cấp độ công ty/product để phát hiện sớm các nhóm có xu hướng xấu đi, thay vì chỉ nhìn tổng thể
 

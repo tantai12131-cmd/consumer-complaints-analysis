@@ -6,6 +6,8 @@
 
 Dự án xử lý bộ dữ liệu ~14,000 khiếu nại của người tiêu dùng đối với các công ty tài chính (ngân hàng, cho vay, thẻ tín dụng...), làm sạch dữ liệu thô còn nhiều lỗi định dạng, mô hình hóa theo Star Schema trong PostgreSQL, rồi trực quan hóa trên Power BI. Kết quả nổi bật nhất: dù công ty xử lý khiếu nại rất nhanh (đa số trong 0-3 ngày) và gần như luôn đúng hạn (98%), tỷ lệ khách hàng dispute vẫn duy trì ổn định quanh 22% — cho thấy tốc độ xử lý không phải là yếu tố quyết định sự hài lòng của khách hàng.
 
+https://github.com/user-attachments/assets/dfc63739-0855-48ba-a678-02671d25d36e
+
 ### Mục lục
 - [2. Business Context & Core Problem](#2-business-context--core-problem)
 - [3. Background](#3-background)
